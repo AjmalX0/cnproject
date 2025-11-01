@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QuizFest Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .bg-space {
+        background: linear-gradient(135deg, #1e1b3a, #2c2c2c);
+      }
+      .card {
+        @apply bg-gray-900 rounded-xl shadow-md hover:shadow-xl transition p-6;
+      }
+      .progress-bar {
+        @apply h-3 rounded-full bg-gray-600 overflow-hidden;
+      }
+      .progress-fill {
+        @apply h-full rounded-full transition-all;
+      }
+      .circular {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 10px solid #4ade80;
+        border-top-color: #2e2e2e;
+        animation: spin 2s linear infinite;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    }
+  </style>
+</head>
+<body class="bg-space text-gray-100 font-sans">
+
+  <!-- Navbar -->
+  <header class="bg-gray-900 p-4 shadow-lg">
+    <div class="flex justify-between items-center max-w-7xl mx-auto">
+      <h1 class="text-xl font-bold text-cyan-200">Dashboard</h1>
+      <nav class="space-x-6 text-cyan-200">
+        <a href="#">Home</a>
+        <a href="#">My Engagers</a>
+        <a href="#">Teams</a>
+        <a href="#">Reports</a>
+      </nav>
+      <div class="flex items-center space-x-4">
+        <button class="bg-cyan-500 hover:bg-cyan-400 text-white px-4 py-2 rounded-full font-bold">My Account</button>
+        <div class="w-8 h-8 bg-gray-400 rounded-full"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Summary -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-6 p-6 max-w-7xl mx-auto">
+    <div class="card">
+      <div class="flex items-center space-x-3">
+        <span>📊</span>
+        <h3 class="text-lg font-semibold">Quizzes</h3>
+      </div>
+      <p class="text-3xl mt-2 font-bold text-pink-400">128</p>
+    </div>
+    <div class="card">
+      <div class="flex items-center space-x-3">
+        <span>❓</span>
+        <h3 class="text-lg font-semibold">Questions</h3>
+      </div>
+      <p class="text-3xl mt-2 font-bold text-yellow-300">842</p>
+    </div>
+    <div class="card">
+      <div class="flex items-center space-x-3">
+        <span>🧑‍💻</span>
+        <h3 class="text-lg font-semibold">Quizzers</h3>
+      </div>
+      <p class="text-3xl mt-2 font-bold text-green-400">312</p>
+    </div>
+    <div class="card">
+      <div class="flex items-center space-x-3">
+        <span>🎉</span>
+        <h3 class="text-lg font-semibold">Events</h3>
+      </div>
+      <p class="text-3xl mt-2 font-bold text-cyan-400">24</p>
+    </div>
+  </section>
+
+  <!-- Analytics Panels -->
+  <section class="grid md:grid-cols-2 gap-6 p-6 max-w-7xl mx-auto">
+    <!-- Quizzes Sent -->
+    <div class="card flex flex-col items-center justify-center text-center">
+      <div class="circular mb-4"></div>
+      <p class="text-lg font-semibold">Played / Sent</p>
+      <p class="text-sm text-gray-400">86 / 100</p>
+    </div>
+
+    <!-- Quizzes Engagement -->
+    <div class="card">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold">Quizzes Engagement</h3>
+        <span class="text-sm text-gray-400">This month</span>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <p class="text-sm mb-1">Know Your Colleagues</p>
+          <div class="progress-bar">
+            <div class="progress-fill bg-pink-400 w-[80%]"></div>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm mb-1">The IPL Quiz</p>
+          <div class="progress-bar">
+            <div class="progress-fill bg-yellow-300 w-[65%]"></div>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm mb-1">Tech Trivia</p>
+          <div class="progress-bar">
+            <div class="progress-fill bg-green-400 w-[90%]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Insights -->
+  <section class="grid md:grid-cols-3 gap-6 p-6 max-w-7xl mx-auto">
+    <!-- Leaderboard -->
+    <div class="card">
+      <h3 class="text-lg font-semibold mb-4">Quizzers Leaderboard</h3>
+      <div class="w-24 h-24 mx-auto mb-4 rounded-full border-8 border-pink-400 border-t-yellow-300 animate-spin"></div>
+      <ul class="space-y-2 text-sm">
+        <li><strong>Jane Doe</strong> - jane@company.com - HR - 120 pts</li>
+        <li><strong>John Smith</strong> - john@company.com - Tech - 110 pts</li>
+        <li><strong>Ava Lee</strong> - ava@company.com - Design - 105 pts</li>
+      </ul>
+    </div>
+
+    <!-- New Engagers -->
+    <div class="card col-span-2">
+      <h3 class="text-lg font-semibold mb-4">New Engagers Added</h3>
+      <div class="grid md:grid-cols-2 gap-4 text-sm">
+        <div class="bg-gray-800 p-4 rounded-lg shadow hover:shadow-md">
+          <p><strong>Name:</strong> Culture Pulse</p>
+          <p><strong>Type:</strong> Survey</p>
+          <p><strong>Questions:</strong> 12</p>
+        </div>
+        <div class="bg-gray-800 p-4 rounded-lg shadow hover:shadow-md">
+          <p><strong>Name:</strong> DevOps Drill</p>
+          <p><strong>Type:</strong> Quiz</p>
+          <p><strong>Questions:</strong> 15</p>
+        </div>
+        <div class="bg-gray-800 p-4 rounded-lg shadow hover:shadow-md">
+          <p><strong>Name:</strong> HR Pulse</p>
+          <p><strong>Type:</strong> Survey</p>
+          <p><strong>Questions:</strong> 10</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center text-gray-500 py-6">
+    © 2025 QuizFest. All rights reserved.
+  </footer>
+
+</body>
+</html>

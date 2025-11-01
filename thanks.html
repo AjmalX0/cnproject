@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submission Successful - QuizFest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 flex items-center justify-center h-screen">
+  <div class="bg-gray-800 p-10 rounded shadow text-center">
+    <h1 class="text-3xl font-bold text-cyan-400 mb-4">Thank You!</h1>
+    <p class="mb-4">Your responses have been recorded successfully.</p>
+    <div id="results" class="my-6"></div>
+    <a href="participants1.html" class="bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-500">Back to Dashboard</a>
+  </div>
+  
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const score = urlParams.get('score');
+    const total = urlParams.get('total');
+    const percentage = urlParams.get('percentage');
+    const status = urlParams.get('status');
+    
+    if (score !== null && total !== null) {
+      const resultsDiv = document.getElementById('results');
+      resultsDiv.innerHTML = `
+        <div class="text-2xl font-bold mb-2">${score} / ${total}</div>
+        <div class="text-xl mb-2">${percentage}%</div>
+        <div class="text-lg ${status === 'Passed' ? 'text-green-400' : 'text-red-400'}">${status}</div>
+      `;
+    }
+  </script>
+</body>
+</html>

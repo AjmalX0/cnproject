@@ -1,0 +1,38 @@
+# Vercel Ignore File
+# These files/folders won't be deployed
+
+# Documentation (not needed in production)
+*.md
+!README.md
+
+# Git files
+.git
+.gitignore
+
+# Node modules (if any)
+node_modules
+
+# Firebase cache
+.firebase
+firebase-debug.log
+
+# IDE files
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test files (if you add them)
+test/
+tests/
+__tests__/
+*.test.js
+*.spec.js
